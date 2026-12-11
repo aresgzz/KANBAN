@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- EL LOGIN  -->
+  <div id="login">
+    <h1>Kanban</h1>
+
+    <p id="errorLogin" class="error"></p>
+
+    <p id="filaNombre" style="display: none;">
+      Nombre:<br>
+      <input type="text" id="inputNombre">
+    </p>
+    <p>
+      Usuario:<br>
+      <input type="text" id="inputUsuario">
+    </p>
+    <p>
+      Contraseña:<br>
+      <input type="password" id="inputPassword">
+    </p>
+
+    <button id="btnEntrar">Entrar</button>
+    <button id="btnRegistro">Registrarse</button>
+  </div>
+
+  <!-- LA APP  -->
+  <div id="app" style="display: none;">
+
+    <div id="barra">
+      <b>Kanban</b>
+      Proyecto:
+      <select id="selectProyecto"></select>
+      <button id="btnNuevoProyecto">Nuevo proyecto</button>
+      <button id="btnBorrarProyecto">Borrar proyecto</button>
+      <span id="textoUsuario"></span>
+      <button id="btnSalir">Salir</button>
+    </div>
+
+    <h2 id="tituloProyecto"></h2>
+
+    <p id="mensajeVacio" style="display: none;">
+      No tienes proyectos todavia. Pulsa "Nuevo proyecto".
+    </p>
+
+    <div id="zonaTablero" style="display: none;">
+
+      <!-- El form para la creaxión de las tarjetitas -->
+      <div id="formTarjeta">
+        <b>Nueva tarjeta</b><br>
+        Título: <input type="text" id="tarjetaTitulo"><br>
+        Descripción: <input type="text" id="tarjetaDescripcion"><br>
+        Subtareas (una por línea):<br>
+        <textarea id="tarjetaLineas" rows="3" cols="30"></textarea><br>
+        <button id="btnCrearTarjeta">Crear tarjeta</button>
+      </div>
+
+      <!-- Las cuatro columnas -->
+      <div id="tablero">
+        <div class="columna">
+          <h3>Ideas</h3>
+          <div class="lista" id="ideas" data-columna="ideas"></div>
+        </div>
+        <div class="columna">
+          <h3>Por hacer</h3>
+          <div class="lista" id="porhacer" data-columna="porhacer"></div>
+        </div>
+        <div class="columna">
+          <h3>En proceso</h3>
+          <div class="lista" id="enproceso" data-columna="enproceso"></div>
+        </div>
+        <div class="columna">
+          <h3>Terminado</h3>
+          <div class="lista" id="terminado" data-columna="terminado"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
